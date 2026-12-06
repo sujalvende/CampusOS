@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CampusOS — The Campus Field Guide
 
 A localStorage-only prototype of CampusOS: Live Rooms, Timetable with room swaps, QR maintenance ticketing, Notices & Events with RSVP passes, and a schematic campus map with Dijkstra routing.
@@ -24,3 +25,6 @@ Key `campusos.v1`, schema-versioned and Zod-validated on load (invalid data fall
 
 ## Limits
 Single browser only; no real auth or cross-device sync; client-side checks are not DB transactions; QR passes are unsigned demo identifiers; the map is schematic. To go real, replace the store actions with API calls behind the same service functions.
+=======
+# CampusOS
+>>>>>>> cc52e684d5e63ed287d26ea96d53fc74098e0bea

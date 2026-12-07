@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, DoorOpen, Wrench, ScanLine, Navigation, CalendarDays, Clock, Pin } from 'lucide-react'
+import { ArrowUpRight, DoorOpen, Wrench, ScanLine, Navigation, CalendarDays, Clock, Pin, PackageSearch } from 'lucide-react'
 import { useCampus } from '@/stores/campus'
 import { useMe, useNow, useTitle } from '@/lib/hooks'
 import { ROLE_LABEL } from '@/types'
@@ -129,6 +129,7 @@ export default function Dashboard() {
             { to: '/rooms', i: DoorOpen, t: 'Find an empty room now', s: `${avail} of ${rooms.length} free right now` },
             { to: '/facilities/report', i: Wrench, t: 'Report an issue', s: 'Four-hour SLA, photo optional' },
             { to: '/facilities/scan', i: ScanLine, t: 'Scan a room QR', s: 'Or type the room code' },
+            { to: '/dashboard/lofo', i: PackageSearch, t: 'LOFO Lost & Found', s: 'Report missing items or claim found' },
             { to: '/map', i: Navigation, t: 'Navigate on campus', s: 'A Lobby to B-105 · 80 m' },
           ].map((a) => (
             <Link key={a.to} to={a.to} className="group flex min-h-[72px] flex-1 items-center gap-4 border-b border-ink px-4 transition-colors last:border-b-0 hover:bg-lime">

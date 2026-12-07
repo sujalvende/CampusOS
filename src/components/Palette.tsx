@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
-import { Search, DoorOpen, CalendarClock, Wrench, CalendarDays, Navigation, Zap, ClipboardCheck } from 'lucide-react'
+import { Search, DoorOpen, CalendarClock, Wrench, CalendarDays, Navigation, Zap, ClipboardCheck, PackageSearch } from 'lucide-react'
 import { useCampus } from '@/stores/campus'
 import { useMe } from '@/lib/hooks'
 import { cn } from '@/lib/util'
@@ -23,6 +23,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: 'q2', group: 'Actions', label: 'Report a maintenance issue', sub: 'Facilities', to: '/facilities/report', icon: Wrench },
       { id: 'q3', group: 'Actions', label: 'Scan a room QR code', sub: 'Facilities', to: '/facilities/scan', icon: Wrench },
       { id: 'q4', group: 'Actions', label: 'Navigate to B-105', sub: 'Campus Map', to: '/map?to=N_B_105', icon: Navigation },
+      { id: 'q7', group: 'Actions', label: 'Open LOFO Lost & Found', sub: 'Report or claim items', to: '/dashboard/lofo', icon: PackageSearch },
       ...(me.role === 'student' ? [{ id: 'q6', group: 'Actions', label: 'View attendance summary', sub: 'Attendance', to: '/attendance', icon: ClipboardCheck }] : []),
       { id: 'q5', group: 'Actions', label: 'Open settings and backups', sub: 'Settings', to: '/settings', icon: Zap },
       ...rooms.map((r) => ({ id: r.id, group: 'Rooms', label: r.number, sub: `${r.building} · Floor ${r.floor} · ${r.capacity} seats`, to: `/rooms?q=${encodeURIComponent(r.number)}`, icon: DoorOpen })),

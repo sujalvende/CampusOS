@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom'
-import { Home, DoorOpen, CalendarClock, Wrench, CalendarDays, Map as MapIcon, Settings, ShieldCheck, Search, Bell, ChevronDown, Menu, WifiOff, Check, Clock, Sun, Moon, ClipboardCheck } from 'lucide-react'
+import { Home, DoorOpen, CalendarClock, Wrench, CalendarDays, Map as MapIcon, Settings, ShieldCheck, Search, Bell, ChevronDown, Menu, WifiOff, Check, Clock, Sun, Moon, ClipboardCheck, PackageSearch } from 'lucide-react'
 import { useCampus } from '@/stores/campus'
 import { useMe, useNow, useOnline } from '@/lib/hooks'
 import { ROLE_LABEL, type Role } from '@/types'
@@ -19,6 +19,7 @@ const NAV: NavDef[] = [
   { to: '/attendance', label: 'Attendance', icon: ClipboardCheck, roles: ['student'] },
   { to: '/facilities', label: 'Facilities', icon: Wrench },
   { to: '/events', label: 'Events', icon: CalendarDays },
+  { to: '/dashboard/lofo', label: 'LOFO', icon: PackageSearch },
   { to: '/map', label: 'Map', icon: MapIcon },
   { to: '/admin', label: 'Admin', icon: ShieldCheck, roles: ['admin'] },
   { to: '/settings', label: 'Settings', icon: Settings },

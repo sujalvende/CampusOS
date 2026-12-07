@@ -10,6 +10,7 @@ import Dashboard from '@/features/dashboard/Dashboard'
 import Rooms from '@/features/rooms/Rooms'
 import Timetable from '@/features/timetable/Timetable'
 import Attendance from '@/features/attendance/Attendance'
+import Lofo from '@/features/lofo/Lofo'
 import Facilities from '@/features/maintenance/Facilities'
 import Report from '@/features/maintenance/Report'
 import Scan from '@/features/maintenance/Scan'
@@ -43,6 +44,8 @@ export default function App() {
           <Route path="rooms" element={<Rooms />} />
           <Route path="timetable" element={<Timetable />} />
           <Route path="attendance" element={<Attendance />} />
+          <Route path="dashboard/lofo" element={<Lofo />} />
+          <Route path="lofo" element={<Navigate to="/dashboard/lofo" replace />} />
           <Route path="facilities" element={<Facilities />} />
           <Route path="facilities/report" element={<Report />} />
           <Route path="facilities/scan" element={<Scan />} />

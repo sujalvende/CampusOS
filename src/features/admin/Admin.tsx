@@ -11,8 +11,9 @@ import { fmtDateTime, fmtTime, MIN } from '@/lib/time'
 import { download, toCsv } from '@/lib/util'
 import { toast } from '@/stores/toast'
 import { Button, Chip, EmptyState, Label, Meter, Mono, PageHeader, Panel, Segmented, Select, STATUS_STYLE } from '@/components/ui'
+import GiveBackAdmin from './GiveBackAdmin'
 
-type Tab = 'overview' | 'approvals' | 'users' | 'rooms' | 'bookings' | 'activity'
+type Tab = 'overview' | 'approvals' | 'giveback' | 'users' | 'rooms' | 'bookings' | 'activity'
 
 export default function Admin() {
   useTitle('Admin')
@@ -31,7 +32,7 @@ export default function Admin() {
   return (
     <div>
       <PageHeader index="06" section="Admin" title="Oversight" sub="Demo administrator tools. Roles are a UX simulation, not a security boundary.">
-        <Segmented<Tab> label="Admin section" value={tab} onChange={setTab} options={[{ value: 'overview', label: 'Overview' }, { value: 'approvals', label: `Approvals${pending.length ? ` (${pending.length})` : ''}` }, { value: 'users', label: 'Users' }, { value: 'rooms', label: 'Rooms' }, { value: 'bookings', label: 'Bookings' }, { value: 'activity', label: 'Activity' }]} />
+        <Segmented<Tab> label="Admin section" value={tab} onChange={setTab} options={[{ value: 'overview', label: 'Overview' }, { value: 'approvals', label: `Approvals${pending.length ? ` (${pending.length})` : ''}` }, { value: 'giveback', label: 'GiveBack' }, { value: 'users', label: 'Users' }, { value: 'rooms', label: 'Rooms' }, { value: 'bookings', label: 'Bookings' }, { value: 'activity', label: 'Activity' }]} />
       </PageHeader>
 
       {tab === 'overview' && (
@@ -66,6 +67,8 @@ export default function Admin() {
             <Button onClick={() => { data.setApproval(n.id, 'rejected'); toast.info('Rejected.') }}><X size={15} />Reject</Button>
           </li>))}</ul>
       ))}
+
+      {tab === 'giveback' && <GiveBackAdmin />}
 
       {tab === 'users' && (
         <ul className="divide-y divide-line rounded-md border border-ink bg-white/60">{users.map((u) => (
